@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin Cleanup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #080c10;
+    --panel:     #0d1520;
+    --border:    #ff0000;
+    --accent:    #ff0000;
+    --accent2:   #ff4060;
+    --accent3:   #ffd040;
+    --text:      #e0dada;
+    --dim:       #e0dada;
+    --success:   #00e5a0;
+    --error:     #ff4060;
+    --warn:      #ffd040;
+  }
+
+  body {
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--text);
+  }
+
+ #menu {
+    display: none;
+    position: fixed;
+    top: 30%;
+    left: 88%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    box-shadow:
+      0 0 40px rgba(0,212,255,.10),
+      0 0 0 1px rgba(0,212,255,.04);
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+  }
+  #menu.open { display: block; }
+
+  @keyframes slideIn {
+    from { opacity:0; transform: translateY(-14px) scale(.97); }
+    to   { opacity:1; transform: translateY(0)    scale(1);    }
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 18px 20px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .title-block { display: flex; flex-direction: column; gap: 2px; }
+  .title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .badge {
+    background: rgba(0,212,255,.12);
+    border: 1px solid rgba(0,212,255,.3);
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .close-btn {
+    background: none;
+    border: none;
+    color: var(--dim);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color .15s;
+    line-height: 1;
+  }
+  .close-btn:hover { color: var(--accent2); }
+
+  /* ── Radius Control ── */
+  .radius-section {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .radius-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .radius-row input[type=range] {
+    flex: 1;
+    appearance: none;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  .radius-row input[type=range]::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    cursor: pointer;
+  }
+  .radius-display {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    min-width: 62px;
+    text-align: right;
+  }
+  .radius-presets {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .preset {
+    flex: 1;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    color: var(--dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 5px;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 1px;
+    transition: all .12s;
+    text-transform: uppercase;
+  }
+  .preset:hover, .preset.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,.06);
+  }
+
+  /* ── Action Buttons ── */
+  .actions { padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: all .15s;
+  }
+  .action-btn::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+  .action-btn .icon {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .action-btn .desc {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--dim);
+    letter-spacing: .5px;
+    text-transform: none;
+    display: block;
+    margin-top: 1px;
+  }
+  .action-btn .label-block { flex: 1; }
+  .action-btn .arrow {
+    color: var(--dim);
+    font-size: 14px;
+    transition: transform .15s;
+  }
+
+  /* Vehicle – cyan */
+  .btn-vehicles { --c: var(--accent); }
+  .btn-vehicles::before { background: var(--accent); }
+  .btn-vehicles:hover {
+    border-color: var(--accent);
+    background: rgba(0,212,255,.06);
+    box-shadow: 0 0 20px rgba(0,212,255,.08);
+  }
+  .btn-vehicles:hover .arrow { transform: translateX(4px); color: var(--accent); }
+
+  /* Peds – red */
+  .btn-peds { --c: var(--accent2); }
+  .btn-peds::before { background: var(--accent2); }
+  .btn-peds:hover {
+    border-color: var(--accent2);
+    background: rgba(255,64,96,.06);
+    box-shadow: 0 0 20px rgba(255,64,96,.08);
+  }
+  .btn-peds:hover .arrow { transform: translateX(4px); color: var(--accent2); }
+
+  /* Props – yellow */
+  .btn-props { --c: var(--accent3); }
+  .btn-props::before { background: var(--accent3); }
+  .btn-props:hover {
+    border-color: var(--accent3);
+    background: rgba(255,208,64,.06);
+    box-shadow: 0 0 20px rgba(255,208,64,.08);
+  }
+  .btn-props:hover .arrow { transform: translateX(4px); color: var(--accent3); }
+
+  /* Clean All – full gradient */
+  .btn-all {
+    background: linear-gradient(135deg, rgba(0,212,255,.08), rgba(255,64,96,.08));
+    border-color: rgba(255,255,255,.12);
+    margin-top: 4px;
+  }
+  .btn-all::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+  .btn-all:hover {
+    border-color: rgba(255,255,255,.25);
+    background: linear-gradient(135deg, rgba(0,212,255,.14), rgba(255,64,96,.14));
+    box-shadow: 0 0 30px rgba(0,212,255,.1);
+  }
+  .btn-all:hover .arrow { transform: translateX(4px); color: #fff; }
+
+  /* ── Flash on click ── */
+  .action-btn:active { transform: scale(.99); opacity: .85; }
+
+  /* ── Notification ── */
+  #notify {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--success);
+    padding: 10px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: all .25s cubic-bezier(.22,1,.36,1);
+    z-index: 999;
+  }
+  #notify.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  #notify.error  { border-left-color: var(--error);   color: var(--error);   }
+  #notify.success{ border-left-color: var(--success);  color: var(--success); }
+  #notify.warn   { border-left-color: var(--warn);     color: var(--warn);    }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .keybind {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .keybind span {
+    background: var(--border);
+    padding: 2px 6px;
+    color: var(--text);
+  }
+</style>
+</head>
+<body>
+
+<div id="menu">
+  <div class="header">
+    <div class="title-block">
+      <div class="title">⬡ DANIELGDM180 ADMIN MENU</div>
+      <div class="subtitle">Admin Entity Manager</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="badge">ADMIN</div>
+      <button class="close-btn" onclick="closeMenu()">✕</button>
+    </div>
+  </div>
+
+  <div class="radius-section">
+    <div class="section-label">// Cleanup Radius</div>
+    <div class="radius-row">
+      <input type="range" id="radiusSlider" min="0" max="500" step="10" value="0"
+             oninput="updateRadius(this.value)"/>
+      <div class="radius-display" id="radiusDisplay">GLOBAL</div>
+    </div>
+    <div class="radius-presets">
+      <button class="preset active" onclick="setRadius(0)">Global</button>
+      <button class="preset" onclick="setRadius(50)">50m</button>
+      <button class="preset" onclick="setRadius(100)">100m</button>
+      <button class="preset" onclick="setRadius(200)">200m</button>
+      <button class="preset" onclick="setRadius(500)">500m</button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn btn-vehicles" onclick="doClean('cleanVehicles')">
+      <span class="icon">🚗</span>
+      <span class="label-block">
+        Vehicles
+        <span class="desc">Delete all spawned & abandoned vehicles</span>
+      </span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="action-btn btn-peds" onclick="doClean('cleanPeds')">
+      <span class="icon">🧍</span>
+      <span class="label-block">
+        Peds
+        <span class="desc">Remove NPCs, dead bodies & ambient peds</span>
+      </span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="action-btn btn-props" onclick="doClean('cleanProps')">
+      <span class="icon">📦</span>
+      <span class="label-block">
+        Props
+        <span class="desc">Wipe spawned objects & map decorations</span>
+      </span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="action-btn btn-all" onclick="doClean('cleanAll')">
+      <span class="icon">☢</span>
+      <span class="label-block">
+        Clean Everything
+        <span class="desc">Wipe all vehicles, peds and props at once</span>
+      </span>
+      <span class="arrow">›</span>
+    </button>
+  </div>
+
+  <div class="footer">
+    <div class="footer-note">ESC to close</div>
+    <div class="keybind">toggle <span></span>ESC</div>
+  </div>
+</div>
+
+<div id="notify"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
