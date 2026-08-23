@@ -48,34 +48,6 @@ local function isAdmin(source)
         if IsPlayerAceAllowed(source, "command") then return true end
     end
 
-    -- QBCore fallback
-    if GetResourceState("qb-core") == "started" then
-        local ok, QBCore = pcall(function()
-            return exports["qb-core"]:GetCoreObject()
-        end)
-        if ok and QBCore then
-            local Player = QBCore.Functions.GetPlayer(source)
-            if Player then
-                local role = Player.PlayerData.permission
-                if role == "admin" or role == "god" then return true end
-            end
-        end
-    end
-
-    -- ESX fallback
-    if GetResourceState("es_extended") == "started" then
-        local ok, ESX = pcall(function()
-            return exports["es_extended"]:getSharedObject()
-        end)
-        if ok and ESX then
-            local xPlayer = ESX.GetPlayerFromId(source)
-            if xPlayer then
-                local grp = xPlayer.getGroup()
-                if grp == "admin" or grp == "superadmin" then return true end
-            end
-        end
-    end
-
     return false
 end
 
