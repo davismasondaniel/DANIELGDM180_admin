@@ -10,7 +10,7 @@ let notifyTimeout = null;
 // what you name the resource folder.
 const RESOURCE_NAME = (typeof GetParentResourceName === "function")
     ? GetParentResourceName()
-    : "fivem-admin-cleanup"; // fallback for browser testing only
+    : "DANIELGDM180_admin"; // fallback for browser testing only
 
 function nuiFetch(endpoint, data) {
     return fetch(`https://${RESOURCE_NAME}/${endpoint}`, {

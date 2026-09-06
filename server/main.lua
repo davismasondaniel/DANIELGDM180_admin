@@ -52,45 +52,45 @@ local function isAdmin(source)
 end
 
 -- ── Cleanup: Vehicles ───────────────────────
-RegisterNetEvent("adminCleanup:cleanVehicles")
-AddEventHandler("adminCleanup:cleanVehicles", function(radius)
+RegisterNetEvent("DANIELGDM180_admin:cleanVehicles")
+AddEventHandler("DANIELGDM180_admin:cleanVehicles", function(radius)
     local src = source
     if not isAdmin(src) then
-        TriggerClientEvent("adminCleanup:notify", src, "error", "No permission.")
+        TriggerClientEvent("DANIELGDM180_admin:notify", src, "error", "No permission.")
         return
     end
-    TriggerClientEvent("adminCleanup:doCleanVehicles", src, radius or 0)
+    TriggerClientEvent("DANIELGDM180_admin:doCleanVehicles", src, radius or 0)
 end)
 
 -- ── Cleanup: Peds ────────────────────────────
-RegisterNetEvent("adminCleanup:cleanPeds")
-AddEventHandler("adminCleanup:cleanPeds", function(radius)
+RegisterNetEvent("DANIELGDM180_admin:cleanPeds")
+AddEventHandler("DANIELGDM180_admin:cleanPeds", function(radius)
     local src = source
     if not isAdmin(src) then
-        TriggerClientEvent("adminCleanup:notify", src, "error", "No permission.")
+        TriggerClientEvent("DANIELGDM180_admin:notify", src, "error", "No permission.")
         return
     end
-    TriggerClientEvent("adminCleanup:doCleanPeds", src, radius or 0)
+    TriggerClientEvent("DANIELGDM180_admin:doCleanPeds", src, radius or 0)
 end)
 
 -- ── Cleanup: Props ────────────────────────────
-RegisterNetEvent("adminCleanup:cleanProps")
-AddEventHandler("adminCleanup:cleanProps", function(radius)
+RegisterNetEvent("DANIELGDM180_admin:cleanProps")
+AddEventHandler("DANIELGDM180_admin:cleanProps", function(radius)
     local src = source
     if not isAdmin(src) then
-        TriggerClientEvent("adminCleanup:notify", src, "error", "No permission.")
+        TriggerClientEvent("DANIELGDM180_admin:notify", src, "error", "No permission.")
         return
     end
-    TriggerClientEvent("adminCleanup:doCleanProps", src, radius or 0)
+    TriggerClientEvent("DANIELGDM180_admin:doCleanProps", src, radius or 0)
 end)
 
 -- ── Cleanup: Everything ──────────────────────
-RegisterNetEvent("adminCleanup:cleanAll")
-AddEventHandler("adminCleanup:cleanAll", function(radius)
+RegisterNetEvent("DANIELGDM180_admin:cleanAll")
+AddEventHandler("DANIELGDM180_admin:cleanAll", function(radius)
     local src = source
     if not isAdmin(src) then
-        TriggerClientEvent("adminCleanup:notify", src, "error", "No permission.")
+        TriggerClientEvent("DANIELGDM180_admin:notify", src, "error", "No permission.")
         return
     end
-    TriggerClientEvent("adminCleanup:doCleanAll", src, radius or 0)
+    TriggerClientEvent("DANIELGDM180_admin:doCleanAll", src, radius or 0)
 end)

@@ -25,22 +25,22 @@ RegisterNUICallback("close", function(_, cb)
 end)
 
 RegisterNUICallback("cleanVehicles", function(data, cb)
-    TriggerServerEvent("adminCleanup:cleanVehicles", tonumber(data.radius) or 0)
+    TriggerServerEvent("DANIELGDM180_admin:cleanVehicles", tonumber(data.radius) or 0)
     cb("ok")
 end)
 
 RegisterNUICallback("cleanPeds", function(data, cb)
-    TriggerServerEvent("adminCleanup:cleanPeds", tonumber(data.radius) or 0)
+    TriggerServerEvent("DANIELGDM180_admin:cleanPeds", tonumber(data.radius) or 0)
     cb("ok")
 end)
 
 RegisterNUICallback("cleanProps", function(data, cb)
-    TriggerServerEvent("adminCleanup:cleanProps", tonumber(data.radius) or 0)
+    TriggerServerEvent("DANIELGDM180_admin:cleanProps", tonumber(data.radius) or 0)
     cb("ok")
 end)
 
 RegisterNUICallback("cleanAll", function(data, cb)
-    TriggerServerEvent("adminCleanup:cleanAll", tonumber(data.radius) or 0)
+    TriggerServerEvent("DANIELGDM180_admin:cleanAll", tonumber(data.radius) or 0)
     cb("ok")
 end)
 
@@ -83,8 +83,8 @@ local function getEntities(pool, radius)
 end
 
 -- ── Cleanup: Vehicles ─────────────────────────
-RegisterNetEvent("adminCleanup:doCleanVehicles")
-AddEventHandler("adminCleanup:doCleanVehicles", function(radius)
+RegisterNetEvent("DANIELGDM180_admin:doCleanVehicles")
+AddEventHandler("DANIELGDM180_admin:doCleanVehicles", function(radius)
     local myPed    = PlayerPedId()
     local myVeh    = GetVehiclePedIsIn(myPed, false)
     local count    = 0
@@ -110,8 +110,8 @@ AddEventHandler("adminCleanup:doCleanVehicles", function(radius)
 end)
 
 -- ── Cleanup: Peds ─────────────────────────────
-RegisterNetEvent("adminCleanup:doCleanPeds")
-AddEventHandler("adminCleanup:doCleanPeds", function(radius)
+RegisterNetEvent("DANIELGDM180_admin:doCleanPeds")
+AddEventHandler("DANIELGDM180_admin:doCleanPeds", function(radius)
     local myPed = PlayerPedId()
     local count = 0
     local peds  = getEntities("CPed", radius)
@@ -132,8 +132,8 @@ AddEventHandler("adminCleanup:doCleanPeds", function(radius)
 end)
 
 -- ── Cleanup: Props ────────────────────────────
-RegisterNetEvent("adminCleanup:doCleanProps")
-AddEventHandler("adminCleanup:doCleanProps", function(radius)
+RegisterNetEvent("DANIELGDM180_admin:doCleanProps")
+AddEventHandler("DANIELGDM180_admin:doCleanProps", function(radius)
     local count = 0
     local objs  = getEntities("CObject", radius)
 
@@ -157,8 +157,8 @@ AddEventHandler("adminCleanup:doCleanProps", function(radius)
 end)
 
 -- ── Cleanup: All ──────────────────────────────
-RegisterNetEvent("adminCleanup:doCleanAll")
-AddEventHandler("adminCleanup:doCleanAll", function(radius)
+RegisterNetEvent("DANIELGDM180_admin:doCleanAll")
+AddEventHandler("DANIELGDM180_admin:doCleanAll", function(radius)
     -- Run sequentially so control requests don't race
     local myPed = PlayerPedId()
     local myVeh = GetVehiclePedIsIn(myPed, false)
@@ -200,8 +200,8 @@ AddEventHandler("adminCleanup:doCleanAll", function(radius)
 end)
 
 -- ── Notify from server ────────────────────────
-RegisterNetEvent("adminCleanup:notify")
-AddEventHandler("adminCleanup:notify", function(ntype, msg)
+RegisterNetEvent("DANIELGDM180_admin:notify")
+AddEventHandler("DANIELGDM180_admin:notify", function(ntype, msg)
     SendNUIMessage({ action = "notify", type = ntype, message = msg })
 end)
 
